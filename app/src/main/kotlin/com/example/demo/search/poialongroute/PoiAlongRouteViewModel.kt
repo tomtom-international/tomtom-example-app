@@ -132,6 +132,12 @@ class PoiAlongRouteViewModel(
         }
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        search.close()
+        routePlanner.close()
+    }
+
     companion object {
         private const val TAG = "PoiAlongRouteViewModel"
         val ROUTE_PLANNER_KEY = object : CreationExtras.Key<RoutePlanner> {}

@@ -165,6 +165,7 @@ class RouteWithTimingViewModel(
     override fun onCleared() {
         super.onCleared()
         VehicleProvider.vehicle = Vehicle.Car(electricEngine = null)
+        routePlanner.close()
     }
 
     companion object {

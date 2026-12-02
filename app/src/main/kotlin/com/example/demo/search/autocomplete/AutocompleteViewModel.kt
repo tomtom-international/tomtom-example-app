@@ -201,6 +201,11 @@ class AutocompleteViewModel(
         }
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        search.close()
+    }
+
     companion object {
         private const val TAG = "AutocompleteViewModel"
         val SEARCH_KEY = object : CreationExtras.Key<Search> {}

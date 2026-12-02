@@ -152,6 +152,7 @@ class RoutesViewModel(
     override fun onCleared() {
         super.onCleared()
         cancelRoutePlanning()
+        routePlanner.close()
     }
 
     companion object {

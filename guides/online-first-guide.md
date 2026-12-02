@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright © 2026 TomTom International BV. All rights reserved. -->
+
 # Usage Example: Testing Offline Maps using Online navigation with offline fallback
 
 You can test the offline maps to ensure you can navigate without an internet connection!

@@ -134,6 +134,11 @@ class RoutePlanningViewModel(
         return avoidTypes
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        routePlanner.close()
+    }
+
     companion object {
         val ROUTE_PLANNER_KEY = object : CreationExtras.Key<RoutePlanner> {}
         val ON_SET_IS_LOADING_KEY = object : CreationExtras.Key<(Boolean) -> Unit> {}

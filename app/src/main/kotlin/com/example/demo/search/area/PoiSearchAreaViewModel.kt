@@ -94,6 +94,11 @@ class PoiSearchAreaViewModel(
         }
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        search.close()
+    }
+
     companion object {
         private const val TAG = "PoiSearchAreaViewModel"
         val GEO_POINT_KEY = object : CreationExtras.Key<GeoPoint> {}

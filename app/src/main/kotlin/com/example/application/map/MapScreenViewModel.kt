@@ -285,6 +285,7 @@ class MapScreenViewModel(
         defaultLocationProvider.removeOnLocationUpdateListener(onLocationUpdateListener)
         defaultLocationProvider.disable()
         textToSpeechEngine.shutdown()
+        reverseGeocoder.close()
     }
 
     private fun clearMap() {

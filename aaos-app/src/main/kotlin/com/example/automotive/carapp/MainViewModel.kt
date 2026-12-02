@@ -418,6 +418,8 @@ class MainViewModel(
         locationProvider.disable()
         currentRequestCallback = null
         currentRoutePlanningOptions = null
+        routePlanner.close()
+        reverseGeocoder.close()
     }
 
     companion object {

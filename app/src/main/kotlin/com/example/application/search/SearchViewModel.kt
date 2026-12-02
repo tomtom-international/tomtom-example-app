@@ -189,6 +189,11 @@ open class SearchViewModel(
         }
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        search.close()
+    }
+
     companion object {
         private const val TAG = "SearchViewModel"
         val LOCATION_PROVIDER_KEY = object : CreationExtras.Key<LocationProvider> {}
