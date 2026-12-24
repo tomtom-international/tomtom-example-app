@@ -43,6 +43,7 @@ class SettingsViewModel(
         settingsRepository.settings.map {
             SettingsUiState.Enabled(
                 telemetryConsentLevel = it.telemetryConsentLevel,
+                hazardVisualizationEnabled = it.hazardVisualizationEnabled,
             )
         }.stateIn(
             scope = viewModelScope,
@@ -54,6 +55,12 @@ class SettingsViewModel(
         viewModelScope.launch {
             settingsRepository.updateTelemetryConsentLevel(index)
             Telemetry.setConsent(TelemetryConsentLevel.fromStorageKey(index).toUserConsent())
+        }
+    }
+
+    fun updateHazardVisualizationEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.updateHazardVisualizationEnabled(enabled)
         }
     }
 

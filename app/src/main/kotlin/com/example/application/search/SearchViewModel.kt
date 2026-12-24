@@ -47,6 +47,9 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Locale
+
+const val DEFAULT_SEARCH_RESULTS_LIMIT = 15
 
 /**
  * Base ViewModel for search interactions.
@@ -138,11 +141,14 @@ open class SearchViewModel(
                     return@collectLatest
                 }
 
+                val searchOptions = buildTextSearchOptions(
+                    query = input,
+                    geoBias = locationProvider.lastKnownLocation?.position,
+                    language = Locale.getDefault(),
+                    limit = DEFAULT_SEARCH_RESULTS_LIMIT,
+                )
                 performSearch(
-                    buildTextSearchOptions(
-                        query = input,
-                        geoBias = locationProvider.lastKnownLocation?.position,
-                    ),
+                    searchOptions,
                     onSearchSuccess = { },
                     onSearchFailure = onSearchFailure,
                 )
@@ -152,11 +158,15 @@ open class SearchViewModel(
 
     fun performSearch(poiCategory: StandardCategoryId) {
         viewModelScope.launch {
+            val searchOptions = buildPoiCategorySearchOptions(
+                geoBias = locationProvider.lastKnownLocation?.position,
+                categoryIds = setOf(CategoryId(poiCategory)),
+                language = Locale.ENGLISH,
+                limit = DEFAULT_SEARCH_RESULTS_LIMIT,
+            )
+
             performSearch(
-                buildPoiCategorySearchOptions(
-                    geoBias = locationProvider.lastKnownLocation?.position,
-                    categoryIds = setOf(CategoryId(poiCategory)),
-                ),
+                searchOptions,
                 onSearchSuccess = onPoiSearchSuccess,
                 onSearchFailure = onSearchFailure,
             )

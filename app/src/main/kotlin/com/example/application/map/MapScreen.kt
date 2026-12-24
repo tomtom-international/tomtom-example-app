@@ -47,6 +47,7 @@ import com.example.application.map.model.ScenarioHolders
 import com.example.application.map.ui.MapView
 import com.example.application.map.ui.ScenarioHost
 import com.example.application.map.ui.rememberScenarioHolders
+import com.example.application.settings.data.SettingsRepository
 import com.tomtom.sdk.map.display.camera.CameraOptions
 import com.tomtom.sdk.map.display.camera.InitialCameraOptions
 import com.tomtom.sdk.map.display.compose.state.MapStyleState
@@ -69,12 +70,16 @@ private const val TAG = "MapScreen"
  */
 @Composable
 fun MapScreen(
+    settingsRepository: SettingsRepository,
     modifier: Modifier = Modifier,
     onCheckLocationPermission: () -> Boolean = { false },
     locationRequestGrantedFlow: StateFlow<Boolean?> = MutableStateFlow(null).asStateFlow(),
     onSettingsClick: () -> Unit,
 ) {
-    val viewModels = rememberMapScreenViewModels(onCheckLocationPermission = onCheckLocationPermission)
+    val viewModels = rememberMapScreenViewModels(
+        settingsRepository = settingsRepository,
+        onCheckLocationPermission = onCheckLocationPermission,
+    )
     val routesViewModel = viewModels.routesViewModel
     val mapScreenViewModel = viewModels.mapScreenViewModel
     val searchViewModel = viewModels.searchViewModel
@@ -90,7 +95,7 @@ fun MapScreen(
 
     val coroutineScope = rememberCoroutineScope()
     val mapDisplayInfrastructure by mapScreenViewModel.mapDisplayInfrastructure.collectAsStateWithLifecycle()
-    val navigationInfrastructure by routesViewModel.navigationInfrastructure.collectAsStateWithLifecycle()
+    val navigationInfrastructure by routesViewModel.navigationVisualizationInfrastructure.collectAsStateWithLifecycle()
     val mapScreenUiState by mapScreenViewModel.mapScreenUiState.collectAsStateWithLifecycle()
     val styleDescriptor by mapScreenViewModel.styleDescriptor.collectAsStateWithLifecycle()
 
@@ -181,13 +186,19 @@ fun MapScreen(
 
 @Composable
 private fun rememberStyledMapViewState(initialCameraOptions: InitialCameraOptions): MapViewState {
-    val styleMode = if (isSystemInDarkTheme()) StyleMode.DARK else StyleMode.MAIN
+    val isDarkTheme = isSystemInDarkTheme()
 
     val mapViewState = rememberMapViewState(initialCameraOptions = initialCameraOptions) {
-        styleState.styleMode = styleMode
+        styleState.styleMode = if (isDarkTheme) StyleMode.DARK else StyleMode.MAIN
     }
 
-    SideEffect { mapViewState.styleState.styleMode = styleMode }
+    SideEffect {
+        if (isDarkTheme) {
+            mapViewState.styleState.styleMode = StyleMode.DARK
+        } else {
+            mapViewState.styleState.styleMode = StyleMode.MAIN
+        }
+    }
 
     return mapViewState
 }

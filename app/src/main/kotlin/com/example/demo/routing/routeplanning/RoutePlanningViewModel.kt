@@ -36,6 +36,7 @@ import com.tomtom.sdk.routing.route.RouteId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import java.util.Locale
 
 /**
  * ViewModel for the route planning demo.
@@ -100,6 +101,7 @@ class RoutePlanningViewModel(
         val routePlanningOptions = buildRoutePlanningOptions(
             itinerary = Itinerary(PARIS, LONDON),
         ) {
+            language = Locale.getDefault()
             maxAlternatives = 2
             routeType = selectedRouteType
             avoids = getAvoids()

@@ -17,7 +17,7 @@ limitations under the License.
 package com.example.demo.search.autocomplete
 
 import androidx.compose.runtime.Composable
-import com.example.application.common.ui.getPinMarkerProperties
+import com.example.application.common.ui.rememberPinMarkerProperties
 import com.example.application.search.SearchResultItemContent
 import com.tomtom.sdk.map.display.compose.TomTomMapComposable
 import com.tomtom.sdk.map.display.compose.model.MarkerData
@@ -30,7 +30,7 @@ fun PlacesAutocomplete(searchResults: List<SearchResultItemContent>) {
     searchResults.forEach { searchResult ->
         Marker(
             data = MarkerData(geoPoint = searchResult.placeDetails.place.coordinate),
-            properties = getPinMarkerProperties(searchResult.iconId),
+            properties = rememberPinMarkerProperties(searchResult.iconId),
             state = rememberMarkerState(),
         )
     }

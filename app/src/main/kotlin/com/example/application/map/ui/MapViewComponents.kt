@@ -18,7 +18,7 @@ package com.example.application.map.ui
 
 import androidx.compose.runtime.Composable
 import com.example.application.common.PlaceDetails
-import com.example.application.common.ui.getPinMarkerProperties
+import com.example.application.common.ui.rememberPinMarkerProperties
 import com.example.application.map.model.MapScreenUiState
 import com.example.application.map.model.Scenario.DESTINATION_ARRIVAL
 import com.example.application.map.model.Scenario.FREE_DRIVING
@@ -42,7 +42,7 @@ fun MapViewPlaces(
         mapScreenUiState.poiPlaces.forEach { placeDetails ->
             Marker(
                 data = MarkerData(geoPoint = placeDetails.place.coordinate),
-                properties = getPinMarkerProperties(
+                properties = rememberPinMarkerProperties(
                     getPoiIcon(placeDetails.place.details?.categoryIds?.elementAt(0)?.standard),
                 ),
                 state = rememberMarkerState(),
@@ -57,7 +57,7 @@ fun MapViewPlaces(
     ) {
         Marker(
             data = MarkerData(geoPoint = mapScreenUiState.markerCoordinates),
-            properties = getPinMarkerProperties(
+            properties = rememberPinMarkerProperties(
                 getPoiIcon(mapScreenUiState.placeDetails.place.details?.categoryIds?.elementAt(0)?.standard),
             ),
             state = rememberMarkerState(),

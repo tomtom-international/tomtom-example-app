@@ -31,6 +31,7 @@ import com.tomtom.sdk.map.display.camera.CameraTrackingMode
 @Stable
 data class MapScreenUiState(
     val scenario: Scenario,
+    val hazardVisualizationEnabled: Boolean = true,
     val cameraTrackingMode: CameraTrackingMode = CameraTrackingMode.None,
     val zoomToAllMarkers: Boolean = false,
     val isInteractiveMode: Boolean = false,

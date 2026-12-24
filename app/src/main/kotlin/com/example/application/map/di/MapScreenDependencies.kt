@@ -31,6 +31,7 @@ import com.example.application.map.model.MapScreenAction.ShowPoiCategorySearchRe
 import com.example.application.map.model.MapScreenAction.ShowSearchFailure
 import com.example.application.map.scenarios.freedriving.FreeDrivingManager
 import com.example.application.search.SearchViewModel
+import com.example.application.settings.data.SettingsRepository
 import com.tomtom.sdk.init.TomTomSdk
 import com.tomtom.sdk.init.createReverseGeocoder
 import com.tomtom.sdk.init.createRoutePlanner
@@ -43,25 +44,36 @@ import com.tomtom.sdk.search.common.error.SearchFailure
  * Single place to assemble SDK extras and callbacks so the UI stays free of wiring.
  */
 @Composable
-fun rememberMapScreenViewModels(onCheckLocationPermission: () -> Boolean): MapScreenDependencies {
+fun rememberMapScreenViewModels(
+    settingsRepository: SettingsRepository,
+    onCheckLocationPermission: () -> Boolean,
+): MapScreenDependencies {
     val context = LocalContext.current
+
+    val sdkContext = TomTomSdk.sdkContext
+    val navigation = TomTomSdk.navigation
+    val locationProvider = TomTomSdk.locationProvider
+    val routePlanner = TomTomSdk.createRoutePlanner()
+    val reverseGeocoder = TomTomSdk.createReverseGeocoder()
+    val search = TomTomSdk.createSearch()
 
     val routesViewModel: RoutesViewModel = viewModel(
         factory = RoutesViewModel.Factory,
         extras = MutableCreationExtras().apply {
-            set(RoutesViewModel.ROUTE_PLANNER_KEY, TomTomSdk.createRoutePlanner())
-            set(RoutesViewModel.NAVIGATION_KEY, TomTomSdk.navigation)
+            set(RoutesViewModel.ROUTE_PLANNER_KEY, routePlanner)
+            set(RoutesViewModel.NAVIGATION_KEY, navigation)
         },
     )
 
     val mapScreenViewModel: MapScreenViewModel = viewModel(
         factory = MapScreenViewModel.Factory,
         extras = MutableCreationExtras().apply {
-            set(MapScreenViewModel.SDK_CONTEXT, TomTomSdk.sdkContext)
-            set(MapScreenViewModel.DEFAULT_LOCATION_PROVIDER_KEY, TomTomSdk.locationProvider)
-            set(MapScreenViewModel.REVERSE_GEOCODER_KEY, TomTomSdk.createReverseGeocoder())
-            set(MapScreenViewModel.NAVIGATION_KEY, TomTomSdk.navigation)
+            set(MapScreenViewModel.SDK_CONTEXT, sdkContext)
+            set(MapScreenViewModel.DEFAULT_LOCATION_PROVIDER_KEY, locationProvider)
+            set(MapScreenViewModel.REVERSE_GEOCODER_KEY, reverseGeocoder)
+            set(MapScreenViewModel.NAVIGATION_KEY, navigation)
             set(MapScreenViewModel.FREE_DRIVING_MANAGER_KEY, FreeDrivingManager())
+            set(MapScreenViewModel.SETTINGS_REPOSITORY_KEY, settingsRepository)
             set(MapScreenViewModel.ON_CLEAR_MAP_KEY) { routesViewModel.clearRoutes() }
             set(MapScreenViewModel.ON_CHECK_LOCATION_PERMISSION, onCheckLocationPermission)
             set(MapScreenViewModel.TEXT_TO_SPEECH_ENGINE_KEY, TextToSpeechEngine(context.applicationContext))
@@ -71,8 +83,8 @@ fun rememberMapScreenViewModels(onCheckLocationPermission: () -> Boolean): MapSc
     val searchViewModel: SearchViewModel = viewModel(
         factory = SearchViewModel.Factory,
         extras = MutableCreationExtras().apply {
-            set(SearchViewModel.LOCATION_PROVIDER_KEY, TomTomSdk.locationProvider)
-            set(SearchViewModel.SEARCH_KEY, TomTomSdk.createSearch())
+            set(SearchViewModel.LOCATION_PROVIDER_KEY, locationProvider)
+            set(SearchViewModel.SEARCH_KEY, search)
             set(SearchViewModel.SEARCH_FAILURE_KEY) { failure: SearchFailure ->
                 mapScreenViewModel.dispatchAction(ShowSearchFailure(failure))
             }

@@ -41,17 +41,26 @@ import com.example.Destination.ChildActivityDestination
 import com.example.Destination.ChildActivityDestination.AutocompleteDestination
 import com.example.Destination.ChildActivityDestination.EvSearchDestination
 import com.example.Destination.ChildActivityDestination.ManualMapManagementDestination
+import com.example.Destination.ChildActivityDestination.MapConfigurationDestination
+import com.example.Destination.ChildActivityDestination.MarkersDestination
 import com.example.Destination.ChildActivityDestination.PoiAlongRouteDestination
+import com.example.Destination.ChildActivityDestination.PoiDetailsDestination
 import com.example.Destination.ChildActivityDestination.PoiSearchAreaDestination
 import com.example.Destination.ChildActivityDestination.RoutePlanningDestination
 import com.example.Destination.ChildActivityDestination.RouteWithTimingDestination
 import com.example.Destination.ChildActivityDestination.RoutingWithWaypointsDestination
+import com.example.Destination.ChildActivityDestination.SimpleMapDestination
+import com.example.Destination.ChildActivityDestination.UserLocationDestination
 import com.example.MainActivity.Companion.DESTINATION_KEY
 import com.example.application.common.MARKERS_ZOOM_PADDING_DP
 import com.example.application.common.ui.ErrorSnackbarHost
 import com.example.application.common.ui.safeAreaStartPadding
 import com.example.application.ui.theme.NavSdkExampleTheme
+import com.example.demo.map.configuration.MapConfigurationScreen
 import com.example.demo.map.manualmapmanagement.ManualMapManagementScreen
+import com.example.demo.map.markers.MarkersScreen
+import com.example.demo.map.simplemap.SimpleMapScreen
+import com.example.demo.map.userlocation.UserLocationScreen
 import com.example.demo.routing.routeplanning.RoutePlanningScreen
 import com.example.demo.routing.routewithtiming.RouteWithTimingScreen
 import com.example.demo.routing.routingwithwaypoints.RoutingWithWaypointsScreen
@@ -59,6 +68,7 @@ import com.example.demo.search.area.PoiSearchAreaScreen
 import com.example.demo.search.autocomplete.AutocompleteScreen
 import com.example.demo.search.ev.EvSearchScreen
 import com.example.demo.search.poialongroute.PoiAlongRouteScreen
+import com.example.demo.search.poidetails.PoiDetailsScreen
 import com.tomtom.sdk.init.TomTomSdk
 import com.tomtom.sdk.map.display.camera.CameraOptions
 import com.tomtom.sdk.map.display.camera.CameraTrackingMode
@@ -120,7 +130,12 @@ private fun DemoScreen(
             is PoiAlongRouteDestination -> PoiAlongRouteScreen(demoViewModel = demoViewModel)
             is AutocompleteDestination -> AutocompleteScreen(demoViewModel = demoViewModel)
             is PoiSearchAreaDestination -> PoiSearchAreaScreen(demoViewModel = demoViewModel)
+            is PoiDetailsDestination -> PoiDetailsScreen(demoViewModel = demoViewModel)
+            is MapConfigurationDestination -> MapConfigurationScreen(demoViewModel = demoViewModel)
+            is UserLocationDestination -> UserLocationScreen(demoViewModel = demoViewModel)
             is ManualMapManagementDestination -> ManualMapManagementScreen(demoViewModel = demoViewModel)
+            is MarkersDestination -> MarkersScreen(demoViewModel = demoViewModel)
+            is SimpleMapDestination -> SimpleMapScreen()
             else -> { /* Null (navigation not yet resolved) or a Destination not routed through this activity. */ }
         }
 
@@ -156,9 +171,11 @@ fun DemoMap(
 
     if (disableGestures) {
         mapViewState.gestureState.config = GesturesConfig {
-            isScrollEnabled = false
-            isZoomEnabled = false
+            isMultiPointerPanEnabled = false
             isRotationEnabled = false
+            isScrollEnabled = false
+            isTiltEnabled = false
+            isZoomEnabled = false
         }
     }
 

@@ -65,7 +65,7 @@ class RoutesViewModel(
     private val _selectedRoute = MutableStateFlow<Route?>(null)
     val selectedRoute: StateFlow<Route?> = _selectedRoute
 
-    private val _navigationInfrastructure = MutableStateFlow(
+    private val _navigationVisualizationInfrastructure = MutableStateFlow(
         NavigationVisualizationInfrastructure(
             routingVisualizationDataProvider = flowOf(
                 RoutingVisualizationDataProvider(
@@ -80,7 +80,8 @@ class RoutesViewModel(
             ),
         ),
     )
-    val navigationInfrastructure: StateFlow<NavigationVisualizationInfrastructure> = _navigationInfrastructure
+    val navigationVisualizationInfrastructure: StateFlow<NavigationVisualizationInfrastructure> =
+        _navigationVisualizationInfrastructure
 
     fun selectRoute(routeId: RouteId) {
         _routes.value.firstOrNull { it.id == routeId }?.let { route ->

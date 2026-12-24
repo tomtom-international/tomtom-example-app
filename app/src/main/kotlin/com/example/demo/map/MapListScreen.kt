@@ -22,6 +22,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.Destination
 import com.example.Destination.ChildActivityDestination.ManualMapManagementDestination
+import com.example.Destination.ChildActivityDestination.MapConfigurationDestination
+import com.example.Destination.ChildActivityDestination.MarkersDestination
+import com.example.Destination.ChildActivityDestination.SimpleMapDestination
+import com.example.Destination.ChildActivityDestination.UserLocationDestination
 import com.example.DestinationCard
 import com.example.PaddedLazyColumn
 import com.example.R
@@ -36,12 +40,36 @@ fun MapListScreen(
         try {
             TomTomSdk.getOfflineRegionStore()
             true
-        } catch (e: IllegalStateException) {
+        } catch (_: IllegalStateException) {
             false
         }
     }
 
     PaddedLazyColumn(modifier = modifier) {
+        item {
+            DestinationCard(
+                onClick = { onNavigateToDestination(SimpleMapDestination) },
+                title = stringResource(R.string.demo_simple_map_title),
+                subtitle = stringResource(R.string.demo_simple_map_subtitle),
+            )
+        }
+
+        item {
+            DestinationCard(
+                onClick = { onNavigateToDestination(MapConfigurationDestination) },
+                title = stringResource(R.string.demo_map_configuration_title),
+                subtitle = stringResource(R.string.demo_map_configuration_subtitle),
+            )
+        }
+
+        item {
+            DestinationCard(
+                onClick = { onNavigateToDestination(UserLocationDestination) },
+                title = stringResource(R.string.demo_user_location_title),
+                subtitle = stringResource(R.string.demo_user_location_subtitle),
+            )
+        }
+
         item {
             DestinationCard(
                 onClick = { onNavigateToDestination(ManualMapManagementDestination) },
@@ -53,6 +81,14 @@ fun MapListScreen(
                 } else {
                     stringResource(R.string.demo_manual_map_management_not_available_online_only)
                 },
+            )
+        }
+
+        item {
+            DestinationCard(
+                onClick = { onNavigateToDestination(MarkersDestination) },
+                title = stringResource(R.string.demo_markers_title),
+                subtitle = stringResource(R.string.demo_markers_subtitle),
             )
         }
     }

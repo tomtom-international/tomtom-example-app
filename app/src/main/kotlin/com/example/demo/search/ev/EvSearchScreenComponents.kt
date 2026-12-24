@@ -18,12 +18,11 @@ package com.example.demo.search.ev
 
 import androidx.compose.runtime.Composable
 import com.example.R
-import com.example.application.common.ui.getPinMarkerProperties
+import com.example.application.common.ui.rememberPinMarkerProperties
 import com.example.application.search.SearchResultItemContent
 import com.tomtom.sdk.map.display.compose.TomTomMapComposable
 import com.tomtom.sdk.map.display.compose.model.MarkerData
 import com.tomtom.sdk.map.display.compose.nodes.Marker
-import com.tomtom.sdk.map.display.compose.state.rememberMarkerState
 
 @Composable
 @TomTomMapComposable
@@ -32,10 +31,10 @@ fun PlacesEvSearch(
     onSearchResultClick: (SearchResultItemContent) -> Unit,
 ) {
     searchResults.forEach { searchResult ->
+        val coordinate = searchResult.placeDetails.place.coordinate
         Marker(
-            data = MarkerData(geoPoint = searchResult.placeDetails.place.coordinate),
-            properties = getPinMarkerProperties(R.drawable.tt_asset_icon_evcharger_fill_32),
-            state = rememberMarkerState(),
+            data = MarkerData(geoPoint = coordinate),
+            properties = rememberPinMarkerProperties(R.drawable.tt_asset_icon_evcharger_fill_32),
             onClick = { onSearchResultClick(searchResult) },
         )
     }

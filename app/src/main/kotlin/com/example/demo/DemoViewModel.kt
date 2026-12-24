@@ -67,17 +67,18 @@ class DemoViewModel(
     private val _selectedRoute = MutableStateFlow<Route?>(null)
     val selectedRoute: StateFlow<Route?> = _selectedRoute
 
-    private val _mapDisplayInfrastructure = MutableStateFlow(
-        MapDisplayInfrastructure(
-            sdkContext = TomTomSdk.sdkContext,
-        ) {
-            locationInfrastructure = MapLocationInfrastructure {
-                locationProvider = TomTomSdk.locationProvider
-            }
-        },
-    )
+    private val mapDisplayInfrastructure = MapDisplayInfrastructure(
+        sdkContext = TomTomSdk.sdkContext,
+    ) {
+        // Optional configuration block. For example:
 
-    val mapDisplayInfrastructure: StateFlow<MapDisplayInfrastructure> = _mapDisplayInfrastructure
+        // Set the location service.
+        locationInfrastructure = MapLocationInfrastructure {
+            locationProvider = TomTomSdk.locationProvider
+        }
+    }
+
+    val mapDisplayInfrastructureFlow: StateFlow<MapDisplayInfrastructure> = MutableStateFlow(mapDisplayInfrastructure)
 
     private val _navigationInfrastructure = MutableStateFlow(
         NavigationVisualizationInfrastructure(

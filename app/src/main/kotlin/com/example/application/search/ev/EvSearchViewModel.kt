@@ -149,24 +149,25 @@ class EvSearchViewModel(
             (it as AccessTypeEvFilterOption).accessType
         }?.toList() ?: emptyList()
 
-        val geoBias = geoPoint ?: locationProvider.lastKnownLocation?.position
-        geoBias?.let {
-            viewModelScope.launch {
-                performEvSearch(
-                    searchApi = search,
-                    evSearchOptions = buildEvSearchOptionsForNearbySearch(
-                        geoBias = it,
-                        init = {
-                            radius = Distance.kilometers(EV_SEARCH_DEFAULT_RADIUS_KM)
-                            minPower = powerFilter?.minPower
-                            maxPower = powerFilter?.maxPower
-                            connectors = connectorsFilter
-                            status = statusFilter?.status
-                            accessTypes = accessTypesFilter
-                        },
-                    ),
-                )
-            }
+        val geoBias = geoPoint ?: locationProvider.lastKnownLocation?.position ?: return
+        viewModelScope.launch {
+            val evSearchOptions = buildEvSearchOptionsForNearbySearch(
+                geoBias = geoBias,
+                init = {
+                    radius = Distance.kilometers(EV_SEARCH_DEFAULT_RADIUS_KM)
+                    // Charging power range, for example Power.kilowatts(100) to Power.kilowatts(900).
+                    minPower = powerFilter?.minPower
+                    maxPower = powerFilter?.maxPower
+                    // Connector types to accept, for example listOf(ConnectorType.Tesla).
+                    connectors = connectorsFilter
+                    // Availability of the charging points, for example Status.Available.
+                    status = statusFilter?.status
+                    // Access types to accept, for example listOf(AccessType.Public).
+                    accessTypes = accessTypesFilter
+                },
+            )
+
+            performEvSearch(searchApi = search, evSearchOptions = evSearchOptions)
         }
     }
 

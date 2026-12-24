@@ -58,6 +58,7 @@ object TomTomSdkFailureRecoveryHandler {
                 val tempDir = extractMapAsset(context, mapAsset)
                 replaceMap(failure.regionStore, tempDir)
             }
+
             is TomTomSdkFailure.CannotReadKeyStore -> {
                 val tempDir = extractKeystoreAsset(context, keystoreAsset)
                 val keystoreFile = tempDir.listFiles()?.firstOrNull()
@@ -157,11 +158,12 @@ object TomTomSdkFailureRecoveryHandler {
         regionStore: RegionStore,
         keystoreFile: File,
         tempDir: File,
+        keystoreChecksum: String = "",
     ) {
         Log.i(TAG, "Recovering from CannotReadKeyStore. Replacing keystore from $keystoreFile")
         regionStore.replaceKeystore(
             newKeystoreFilePath = keystoreFile,
-            keystoreChecksum = "",
+            keystoreChecksum = keystoreChecksum,
             callback = object : Callback<Unit, MapUpdateError> {
                 override fun onSuccess(result: Unit) {
                     Log.i(TAG, "Keystore replacement completed successfully")

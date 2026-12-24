@@ -76,7 +76,8 @@ fun ManualMapManagementScreen(
     viewModel: ManualMapManagementViewModel = viewModel(
         factory = ManualMapManagementViewModel.Factory,
         extras = MutableCreationExtras().apply {
-            set(OFFLINE_MAP_KEY, TomTomSdk.getOfflineRegionStore())
+            val regionStore = TomTomSdk.getOfflineRegionStore()
+            set(OFFLINE_MAP_KEY, regionStore)
             set(ON_SET_IS_LOADING_KEY) { isLoading: Boolean -> demoViewModel.setIsLoading(isLoading) }
             set(ON_OPERATION_FAILED_KEY) { demoViewModel.updateErrorState { MapManagementError } }
         },
@@ -84,7 +85,7 @@ fun ManualMapManagementScreen(
 ) {
     val isDeviceInLandscape = isDeviceInLandscape()
     val mapUiState by demoViewModel.mapUiState.collectAsStateWithLifecycle()
-    val mapDisplayInfrastructure by demoViewModel.mapDisplayInfrastructure.collectAsStateWithLifecycle()
+    val mapDisplayInfrastructure by demoViewModel.mapDisplayInfrastructureFlow.collectAsStateWithLifecycle()
     val mapViewState = rememberMapViewState(
         initialCameraOptions = InitialCameraOptions.LocationBased(
             position = TOMTOM_AMSTERDAM_OFFICE,

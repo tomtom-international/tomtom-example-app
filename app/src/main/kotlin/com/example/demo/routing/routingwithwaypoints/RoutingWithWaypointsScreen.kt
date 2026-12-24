@@ -91,7 +91,7 @@ fun RoutingWithWaypointsScreen(
 ) {
     val isDeviceInLandscape = isDeviceInLandscape()
     val mapUiState by demoViewModel.mapUiState.collectAsStateWithLifecycle()
-    val mapDisplayInfrastructure by demoViewModel.mapDisplayInfrastructure.collectAsStateWithLifecycle()
+    val mapDisplayInfrastructure by demoViewModel.mapDisplayInfrastructureFlow.collectAsStateWithLifecycle()
     val navigationInfrastructure by demoViewModel.navigationInfrastructure.collectAsStateWithLifecycle()
     val selectedRoute by demoViewModel.selectedRoute.collectAsStateWithLifecycle()
 

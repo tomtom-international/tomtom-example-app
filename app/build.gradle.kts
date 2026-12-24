@@ -43,15 +43,15 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        minSdk = 26
         targetSdk = 35
+        minSdk = 26
 
         // Only 64-bit architectures are supported in TomTom Navigation SDK.
         ndk.abiFilters += listOf("arm64-v8a", "x86_64")
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
         missingDimensionStrategy("tomtom-sdk-version", "complete")
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "TOMTOM_API_KEY", "\"$tomtomApiKey\"")
     }
@@ -91,6 +91,11 @@ android {
         release {
             signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
 
         debug {
@@ -108,6 +113,7 @@ android {
             jvmTarget.set(JvmTarget.JVM_1_8)
             languageVersion.set(KotlinVersion.KOTLIN_1_8)
             apiVersion.set(KotlinVersion.KOTLIN_1_8)
+            allWarningsAsErrors.set(true)
         }
     }
 

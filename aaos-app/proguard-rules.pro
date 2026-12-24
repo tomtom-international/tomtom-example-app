@@ -22,4 +22,3 @@
 # Resource IDs - Keep all array and string resource IDs
 -keep class **.R$array { *; }
 -keep class **.R$string { *; }
-

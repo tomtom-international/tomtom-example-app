@@ -18,6 +18,7 @@ package com.example.application.settings.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import com.example.application.settings.data.model.Settings
@@ -28,6 +29,7 @@ class LocalSettingsRepository(private val localDataSource: DataStore<Preferences
     override val settings = localDataSource.data.map { preferences ->
         Settings(
             telemetryConsentLevel = preferences[TELEMETRY_CONSENT_LEVEL_KEY],
+            hazardVisualizationEnabled = preferences[HAZARD_VISUALIZATION_ENABLED_KEY] ?: true,
         )
     }
 
@@ -37,7 +39,14 @@ class LocalSettingsRepository(private val localDataSource: DataStore<Preferences
         }
     }
 
+    override suspend fun updateHazardVisualizationEnabled(value: Boolean) {
+        localDataSource.edit { preferences ->
+            preferences[HAZARD_VISUALIZATION_ENABLED_KEY] = value
+        }
+    }
+
     private companion object {
         val TELEMETRY_CONSENT_LEVEL_KEY = intPreferencesKey("telemetry_consent_level")
+        val HAZARD_VISUALIZATION_ENABLED_KEY = booleanPreferencesKey("hazard_visualization_enabled")
     }
 }

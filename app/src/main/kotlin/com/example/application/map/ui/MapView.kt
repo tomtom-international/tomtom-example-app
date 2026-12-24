@@ -17,7 +17,9 @@ limitations under the License.
 package com.example.application.map.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
 import com.example.application.common.extension.poiName
 import com.example.application.map.model.MapCallbacks
 import com.example.application.map.model.MapEnvironment
@@ -29,6 +31,7 @@ import com.example.application.map.model.MapScreenUiState
 import com.example.application.map.model.Scenario.GUIDANCE
 import com.tomtom.sdk.location.GeoPoint
 import com.tomtom.sdk.map.display.compose.TomTomMap
+import com.tomtom.sdk.map.display.compose.TomTomMapComposable
 import com.tomtom.sdk.map.display.compose.nodes.CurrentLocationMarker
 import com.tomtom.sdk.map.display.compose.nodes.Traffic
 import com.tomtom.sdk.map.display.compose.properties.CurrentLocationMarkerProperties
@@ -36,8 +39,10 @@ import com.tomtom.sdk.map.display.compose.state.rememberTrafficState
 import com.tomtom.sdk.map.display.location.LocationMarkerOptions
 import com.tomtom.sdk.map.display.renderedfeature.RenderedFeatureQueryOptions
 import com.tomtom.sdk.map.display.visualization.navigation.compose.BetterRouteVisualization
+import com.tomtom.sdk.map.display.visualization.navigation.compose.HorizonVisualization
 import com.tomtom.sdk.map.display.visualization.navigation.compose.NavigationVisualization
 import com.tomtom.sdk.map.display.visualization.navigation.compose.state.rememberBetterRouteVisualizationState
+import com.tomtom.sdk.map.display.visualization.navigation.compose.state.rememberHorizonVisualizationState
 import com.tomtom.sdk.map.display.visualization.routing.compose.TrafficVisualization
 import com.tomtom.sdk.map.display.visualization.routing.compose.state.rememberTrafficVisualizationState
 import kotlinx.coroutines.launch
@@ -53,11 +58,13 @@ fun MapView(
     mapEnvironment: MapEnvironment,
     mapScreenUiState: MapScreenUiState,
     mapCallbacks: MapCallbacks,
+    modifier: Modifier = Modifier,
 ) {
     val coroutineScope = rememberCoroutineScope()
     TomTomMap(
         infrastructure = mapEnvironment.mapDisplayInfrastructure,
         state = mapEnvironment.mapViewState,
+        modifier = modifier,
         onMapClick = { geoPoint ->
             if (mapScreenUiState.scenario != GUIDANCE) {
                 coroutineScope.launch {
@@ -77,40 +84,66 @@ fun MapView(
             mapCallbacks.onDispatchMapScreenAction(StartInteractiveMode)
         },
     ) {
-        Traffic(
-            state = rememberTrafficState(
-                showTrafficFlow = false,
-                showTrafficIncidents = true,
+        MapViewContent(
+            mapEnvironment = mapEnvironment,
+            mapScreenUiState = mapScreenUiState,
+            mapCallbacks = mapCallbacks,
+        )
+    }
+}
+
+/**
+ * The content of the map: traffic, current location, POI/destination markers, and navigation
+ * visualizations.
+ */
+@Composable
+@TomTomMapComposable
+private fun MapViewContent(
+    mapEnvironment: MapEnvironment,
+    mapScreenUiState: MapScreenUiState,
+    mapCallbacks: MapCallbacks,
+) {
+    Traffic(
+        state = rememberTrafficState(
+            showTrafficFlow = false,
+            showTrafficIncidents = true,
+        ),
+    )
+    CurrentLocationMarker(
+        CurrentLocationMarkerProperties {
+            type = LocationMarkerOptions.Type.Chevron
+        },
+    )
+
+    MapViewPlaces(
+        mapScreenUiState = mapScreenUiState,
+        onPoiClick = { placeDetails ->
+            mapCallbacks.onDispatchMapScreenAction(ShowSearchResultFocus(placeDetails))
+        },
+    )
+
+    NavigationVisualization(
+        infrastructure = mapEnvironment.navigationVisualizationInfrastructure,
+    ) {
+        val horizonVisualizationState = rememberHorizonVisualizationState()
+        LaunchedEffect(mapScreenUiState.hazardVisualizationEnabled) {
+            val hazardVisualizationEnabled = mapScreenUiState.hazardVisualizationEnabled
+            horizonVisualizationState.hazardVisualizationState.enabled = hazardVisualizationEnabled
+        }
+        HorizonVisualization(
+            state = horizonVisualizationState,
+        )
+        TrafficVisualization(
+            state = rememberTrafficVisualizationState(
+                trafficIncidentsEnabled = true,
             ),
         )
-        CurrentLocationMarker(
-            CurrentLocationMarkerProperties {
-                type = LocationMarkerOptions.Type.Chevron
-            },
+        BetterRouteVisualization(
+            state = rememberBetterRouteVisualizationState(
+                enabled = true,
+            ),
+            onBetterRouteClicked = { routeId -> mapCallbacks.onSelectRoute(routeId) },
         )
-
-        MapViewPlaces(
-            mapScreenUiState = mapScreenUiState,
-            onPoiClick = { placeDetails ->
-                mapCallbacks.onDispatchMapScreenAction(ShowSearchResultFocus(placeDetails))
-            },
-        )
-
-        NavigationVisualization(
-            infrastructure = mapEnvironment.navigationVisualizationInfrastructure,
-        ) {
-            TrafficVisualization(
-                state = rememberTrafficVisualizationState(
-                    trafficIncidentsEnabled = true,
-                ),
-            )
-            BetterRouteVisualization(
-                state = rememberBetterRouteVisualizationState(
-                    enabled = true,
-                ),
-                onBetterRouteClicked = { routeId -> mapCallbacks.onSelectRoute(routeId) },
-            )
-        }
     }
 }
 

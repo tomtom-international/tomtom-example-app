@@ -47,6 +47,7 @@ import com.example.application.map.scenarios.guidance.BetterRouteProposalHandler
 import com.example.application.map.scenarios.guidance.GuidanceUpdatesHandler
 import com.example.application.map.scenarios.guidance.NextInstruction
 import com.example.application.search.SearchResultItemContent
+import com.example.application.settings.data.SettingsRepository
 import com.tomtom.sdk.common.configuration.SdkContext
 import com.tomtom.sdk.location.GeoLocation
 import com.tomtom.sdk.location.GeoPoint
@@ -84,6 +85,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 /**
  * Coordinates map screen state, location/camera control, POI data, route preview, and turn-by-turn guidance.
@@ -95,6 +97,7 @@ class MapScreenViewModel(
     private val reverseGeocoder: ReverseGeocoder,
     private val navigation: TomTomNavigation,
     private val freeDrivingManager: FreeDrivingManager,
+    private val settingsRepository: SettingsRepository,
     private val onClearMap: () -> Unit,
     private val onCheckLocationPermission: () -> Boolean,
     private val textToSpeechEngine: TextToSpeechEngine,
@@ -201,6 +204,15 @@ class MapScreenViewModel(
     init {
         if (onCheckLocationPermission()) {
             startLocationProvider()
+        }
+        viewModelScope.launch {
+            settingsRepository.settings.collect { settings ->
+                _mapScreenUiState.update {
+                    it.copy(
+                        hazardVisualizationEnabled = settings.hazardVisualizationEnabled,
+                    )
+                }
+            }
         }
     }
 
@@ -515,6 +527,7 @@ class MapScreenViewModel(
         val NAVIGATION_KEY = object : CreationExtras.Key<TomTomNavigation> {}
         val FREE_DRIVING_MANAGER_KEY = object : CreationExtras.Key<FreeDrivingManager> {}
 
+        val SETTINGS_REPOSITORY_KEY = object : CreationExtras.Key<SettingsRepository> {}
         val ON_CLEAR_MAP_KEY = object : CreationExtras.Key<() -> Unit> {}
         val ON_CHECK_LOCATION_PERMISSION = object : CreationExtras.Key<() -> Boolean> {}
         val TEXT_TO_SPEECH_ENGINE_KEY = object : CreationExtras.Key<TextToSpeechEngine> {}
@@ -527,6 +540,7 @@ class MapScreenViewModel(
                     reverseGeocoder = this[REVERSE_GEOCODER_KEY] as ReverseGeocoder,
                     navigation = this[NAVIGATION_KEY] as TomTomNavigation,
                     freeDrivingManager = this[FREE_DRIVING_MANAGER_KEY] as FreeDrivingManager,
+                    settingsRepository = this[SETTINGS_REPOSITORY_KEY] as SettingsRepository,
                     onClearMap = this[ON_CLEAR_MAP_KEY] as () -> Unit,
                     onCheckLocationPermission = this[ON_CHECK_LOCATION_PERMISSION] as () -> Boolean,
                     textToSpeechEngine = this[TEXT_TO_SPEECH_ENGINE_KEY] as TextToSpeechEngine,

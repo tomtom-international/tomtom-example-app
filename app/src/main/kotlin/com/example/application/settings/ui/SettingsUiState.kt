@@ -21,5 +21,6 @@ sealed interface SettingsUiState {
 
     data class Enabled(
         val telemetryConsentLevel: Int?,
+        val hazardVisualizationEnabled: Boolean = true,
     ) : SettingsUiState
 }

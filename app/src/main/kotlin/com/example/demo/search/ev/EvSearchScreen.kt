@@ -81,7 +81,7 @@ fun EvSearchScreen(
 ) {
     val isDeviceInLandscape = isDeviceInLandscape()
     val mapUiState by demoViewModel.mapUiState.collectAsStateWithLifecycle()
-    val mapDisplayInfrastructure by demoViewModel.mapDisplayInfrastructure.collectAsStateWithLifecycle()
+    val mapDisplayInfrastructure by demoViewModel.mapDisplayInfrastructureFlow.collectAsStateWithLifecycle()
     val searchResults by viewModel.searchResults.collectAsStateWithLifecycle()
     val cameraOptions by demoViewModel.cameraOptions.collectAsStateWithLifecycle()
     val activeFilters by viewModel.activeFilters.collectAsStateWithLifecycle()

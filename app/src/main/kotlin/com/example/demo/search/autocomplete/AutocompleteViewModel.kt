@@ -55,6 +55,11 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Locale
+
+const val BRAND_SEARCH_RESULTS_LIMIT = 15
+
+const val AUTOCOMPLETE_RESULTS_LIMIT = 5
 
 /**
  * ViewModel for autocomplete + follow-up search.
@@ -102,7 +107,12 @@ class AutocompleteViewModel(
         viewModelScope.launch {
             val searchOptions = when (segment) {
                 is AutocompleteSegmentBrand -> {
-                    buildBrandSearchOptions(segment.brand, geoBias = TOMTOM_AMSTERDAM_OFFICE)
+                    buildBrandSearchOptions(
+                        brand = segment.brand,
+                        geoBias = TOMTOM_AMSTERDAM_OFFICE,
+                        language = Locale.ENGLISH,
+                        limit = BRAND_SEARCH_RESULTS_LIMIT,
+                    )
                 }
 
                 is AutocompleteSegmentPoiCategory -> {
@@ -147,12 +157,14 @@ class AutocompleteViewModel(
                 if (input.isBlank()) {
                     _autocompleteResults.value.clear()
                 } else {
-                    autocomplete(
-                        buildAutocompleteOptions(
-                            query = input,
-                            geoBias = TOMTOM_AMSTERDAM_OFFICE,
-                        ),
+                    val autocompleteOptions = buildAutocompleteOptions(
+                        query = input,
+                        geoBias = TOMTOM_AMSTERDAM_OFFICE,
+                        language = Locale.ENGLISH,
+                        limit = AUTOCOMPLETE_RESULTS_LIMIT,
                     )
+
+                    autocomplete(autocompleteOptions)
                 }
             }
         }

@@ -23,6 +23,7 @@ import com.example.Destination
 import com.example.Destination.ChildActivityDestination.AutocompleteDestination
 import com.example.Destination.ChildActivityDestination.EvSearchDestination
 import com.example.Destination.ChildActivityDestination.PoiAlongRouteDestination
+import com.example.Destination.ChildActivityDestination.PoiDetailsDestination
 import com.example.Destination.ChildActivityDestination.PoiSearchAreaDestination
 import com.example.DestinationCard
 import com.example.PaddedLazyColumn
@@ -59,6 +60,14 @@ fun SearchListScreen(
                 onClick = { onNavigateToDestination(PoiSearchAreaDestination) },
                 title = stringResource(R.string.demo_search_poi_in_area_title),
                 subtitle = stringResource(R.string.demo_search_poi_in_area_subtitle),
+            )
+        }
+
+        item {
+            DestinationCard(
+                onClick = { onNavigateToDestination(PoiDetailsDestination) },
+                title = stringResource(R.string.demo_search_poi_details_title),
+                subtitle = stringResource(R.string.demo_search_poi_details_subtitle),
             )
         }
 

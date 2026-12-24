@@ -23,6 +23,18 @@ if (targetRepoValue != null) {
 }
 
 pluginManagement {
+
+    fun extractVersionFromCatalog(key: String) = file("$rootDir/gradle/libs.versions.toml")
+        .readLines()
+        .first { it.contains(key) }
+        .substringAfter("=")
+        .trim()
+        .removeSurrounding("\"")
+
+    plugins {
+        id("com.android.settings") version extractVersionFromCatalog("androidGradlePlugin")
+    }
+
     repositories {
         google {
             content {
@@ -35,6 +47,25 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
+plugins {
+    id("com.android.settings")
+}
+
+android {
+    execution {
+        profiles {
+            create("isolatedR8") {
+                r8 {
+                    jvmOptions += listOf("-Xmx4g", "-XX:+UseParallelGC", "-XX:+HeapDumpOnOutOfMemoryError")
+                    runInSeparateProcess = true
+                }
+            }
+        }
+        defaultProfile = "isolatedR8"
+    }
+}
+
 dependencyResolutionManagement {
     val repositoriesTomtomComUsername: String? by extra
     val repositoriesTomtomComPassword: String? by extra
@@ -54,6 +85,7 @@ dependencyResolutionManagement {
                     password = repositoriesTomtomComPassword
                 }
             }
+
             url = uri(targetRepoValue ?: "https://repositories.tomtom.com/artifactory/maven")
         }
     }

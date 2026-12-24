@@ -17,6 +17,8 @@ limitations under the License.
 package com.example.application.common.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import com.example.R
 import com.tomtom.sdk.map.display.compose.properties.MarkerProperties
@@ -25,9 +27,13 @@ import com.tomtom.sdk.map.display.image.ImageFactory
 private const val TT_PIN_MARKER_X_OFFSET = 0.5f
 private const val TT_PIN_MARKER_Y_OFFSET = 0.45f
 
-fun getPinMarkerProperties(
+@Composable
+fun rememberPinMarkerProperties(
     @DrawableRes pinIconImageRes: Int,
-): MarkerProperties = MarkerProperties(pinImage = ImageFactory.fromResource(R.drawable.tt_pin)) {
-    pinIconImage = ImageFactory.fromResource(pinIconImageRes)
-    pinIconAnchor = Offset(TT_PIN_MARKER_X_OFFSET, TT_PIN_MARKER_Y_OFFSET)
+    @DrawableRes pinImageRes: Int = R.drawable.tt_pin,
+): MarkerProperties = remember(pinIconImageRes, pinImageRes) {
+    MarkerProperties(pinImage = ImageFactory.fromResource(pinImageRes)) {
+        pinIconImage = ImageFactory.fromResource(pinIconImageRes)
+        pinIconAnchor = Offset(TT_PIN_MARKER_X_OFFSET, TT_PIN_MARKER_Y_OFFSET)
+    }
 }

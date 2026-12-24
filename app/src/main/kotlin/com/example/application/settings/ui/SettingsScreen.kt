@@ -76,6 +76,7 @@ fun SettingsScreen(
                 SettingsList(
                     settingsUiState = settingsUiState as SettingsUiState.Enabled,
                     onTelemetryConsentLevelChange = viewModel::updateTelemetryConsentLevel,
+                    onHazardVisualizationEnabledChange = viewModel::updateHazardVisualizationEnabled,
                 )
             }
         }
@@ -86,7 +87,15 @@ fun SettingsScreen(
 private fun SettingsList(
     settingsUiState: SettingsUiState.Enabled,
     onTelemetryConsentLevelChange: (Int) -> Unit,
+    onHazardVisualizationEnabledChange: (Boolean) -> Unit,
 ) {
+    SwitchSettingUI(
+        title = stringResource(R.string.settings_label_hazard_visualization),
+        description = stringResource(R.string.settings_description_hazard_visualization),
+        settingValue = settingsUiState.hazardVisualizationEnabled,
+        onSwitchChanged = onHazardVisualizationEnabledChange,
+    )
+
     TelemetryConsentLevelSelector(
         selectedIndex = settingsUiState.telemetryConsentLevel,
         onValueChange = onTelemetryConsentLevelChange,

@@ -18,4 +18,5 @@ package com.example.application.settings.data.model
 
 data class Settings(
     val telemetryConsentLevel: Int?,
+    val hazardVisualizationEnabled: Boolean = true,
 )

@@ -84,7 +84,7 @@ fun PoiSearchAreaScreen(
     ),
 ) {
     val isDeviceInLandscape = isDeviceInLandscape()
-    val mapDisplayInfrastructure by demoViewModel.mapDisplayInfrastructure.collectAsStateWithLifecycle()
+    val mapDisplayInfrastructure by demoViewModel.mapDisplayInfrastructureFlow.collectAsStateWithLifecycle()
     val mapUiState by demoViewModel.mapUiState.collectAsStateWithLifecycle()
     val navigationInfrastructure by demoViewModel.navigationInfrastructure.collectAsStateWithLifecycle()
     val searchResults by viewModel.searchResults.collectAsStateWithLifecycle()

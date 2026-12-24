@@ -23,4 +23,6 @@ interface SettingsRepository {
     val settings: Flow<Settings>
 
     suspend fun updateTelemetryConsentLevel(value: Int)
+
+    suspend fun updateHazardVisualizationEnabled(value: Boolean)
 }

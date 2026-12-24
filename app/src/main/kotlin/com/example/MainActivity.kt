@@ -57,11 +57,15 @@ import com.example.onboarding.DeploymentModeScreen
 import com.example.onboarding.MapExtractionFailedDialog
 import com.example.onboarding.PrivacyScreen
 import com.example.onboarding.SplashContent
+import com.tomtom.sdk.common.configuration.SdkConfiguration
 import com.tomtom.sdk.common.configuration.buildSdkConfiguration
 import com.tomtom.sdk.common.measures.UnitSystem
 import com.tomtom.sdk.init.TomTomSdk
 import com.tomtom.sdk.logging.common.LogLevel
 import com.tomtom.sdk.navigation.UnitSystemType
+import com.tomtom.sdk.navigation.guidance.AnnouncementMode
+import com.tomtom.sdk.navigation.replanning.BetterProposalAcceptanceMode
+import com.tomtom.sdk.navigation.replanning.DeviationReplanningMode
 import com.tomtom.sdk.telemetry.UserConsent
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
@@ -260,32 +264,54 @@ class MainActivity : ComponentActivity() {
     private fun createSdkConfiguration(
         deploymentMode: DeploymentMode,
         telemetryConsent: suspend () -> UserConsent,
-    ) = when (deploymentMode) {
-        ONLINE_ONLY -> buildSdkConfiguration(
-            context = application,
-            apiKey = BuildConfig.TOMTOM_API_KEY,
-            telemetryUserConsent = telemetryConsent,
-            coreConfiguration = {
-                loggingConfiguration = {
-                    level = LogLevel.WARN
-                }
-            },
-        )
+    ): SdkConfiguration {
+        val apiKey = BuildConfig.TOMTOM_API_KEY
 
-        ONLINE_FIRST -> buildSdkConfiguration(
-            context = application,
-            apiKey = BuildConfig.TOMTOM_API_KEY,
-            regionStorePath = viewModel.mapDir,
-            telemetryUserConsent = telemetryConsent,
-            coreConfiguration = {
-                loggingConfiguration = {
-                    level = LogLevel.WARN
-                }
-            },
-            regionStoreConfiguration = {
-                keyStorePath = viewModel.ndsKeyStorePath
-            },
-        )
+        val keyStoreFile = viewModel.ndsKeyStorePath
+        val mapFile = viewModel.mapDir
+
+        return when (deploymentMode) {
+            ONLINE_ONLY -> {
+                buildSdkConfiguration(
+                    context = application,
+                    apiKey = apiKey,
+                    telemetryUserConsent = telemetryConsent,
+                    coreConfiguration = {
+                        loggingConfiguration = {
+                            level = LogLevel.WARN
+                        }
+                    },
+                    navigationConfiguration = {
+                        betterProposalAcceptanceMode = BetterProposalAcceptanceMode.UnreachableOnly
+                        deviationReplanningMode = DeviationReplanningMode.Automatic
+                        guidanceAnnouncementMode = AnnouncementMode.Comprehensive
+                    },
+                )
+            }
+
+            ONLINE_FIRST -> {
+                buildSdkConfiguration(
+                    context = application,
+                    apiKey = apiKey,
+                    regionStorePath = mapFile, // Extracted offline map files e.g., File(filesDir, "maps")
+                    telemetryUserConsent = telemetryConsent, // See section: Telemetry user consent
+                    regionStoreConfiguration = {
+                        keyStorePath = keyStoreFile // Extracted keystore file
+                        keyStorePassword = null // Null for sample maps, or use provided TomTom keystore password
+                    },
+                    coreConfiguration = {
+                        loggingConfiguration = {
+                            level = LogLevel.WARN
+                        }
+                    },
+                    navigationConfiguration = {
+                        betterProposalAcceptanceMode = BetterProposalAcceptanceMode.UnreachableOnly
+                        deviationReplanningMode = DeviationReplanningMode.Automatic
+                        guidanceAnnouncementMode = AnnouncementMode.Comprehensive
+                    },
+                )
+            }
+        }
     }
 
     private fun extractMapAssets() = OnboardMapAssetsExtractor.extractMapAssets(

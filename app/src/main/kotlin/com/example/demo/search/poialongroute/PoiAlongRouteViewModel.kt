@@ -45,6 +45,7 @@ import com.tomtom.sdk.search.SearchOptions
 import com.tomtom.sdk.search.SearchResponse
 import com.tomtom.sdk.search.buildAlongRouteWithPoiCategorySearchOptions
 import com.tomtom.sdk.search.common.error.SearchFailure
+import com.tomtom.sdk.search.model.sorting.SortOrder
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -53,9 +54,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Locale
 import kotlin.time.Duration.Companion.minutes
 
 const val MAX_DETOUR_DURATION = 5
+const val SEARCH_RESULTS_LIMIT = 10
 
 /**
  * ViewModel for "POI along route" searches.
@@ -104,13 +107,16 @@ class PoiAlongRouteViewModel(
         searchJob?.cancel()
         onSetIsLoading(true)
         searchJob = viewModelScope.launch {
-            performSearch(
-                buildAlongRouteWithPoiCategorySearchOptions(
-                    polyline = selectedRoute.routePoints.map { it.coordinate },
-                    categoryIds = setOf(CategoryId(standardCategoryId)),
-                    maxDetourDuration = MAX_DETOUR_DURATION.minutes,
-                ),
+            val searchOptions = buildAlongRouteWithPoiCategorySearchOptions(
+                polyline = selectedRoute.routePoints.map { it.coordinate },
+                categoryIds = setOf(CategoryId(standardCategoryId)),
+                maxDetourDuration = MAX_DETOUR_DURATION.minutes,
+                sortOrder = SortOrder.ByDetourTime,
+                language = Locale.ENGLISH,
+                limit = SEARCH_RESULTS_LIMIT,
             )
+
+            performSearch(searchOptions)
         }
     }
 

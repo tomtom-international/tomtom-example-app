@@ -18,6 +18,7 @@ package com.example
 
 import com.example.application.NavigationActivity
 import com.example.demo.DemoActivity
+import com.example.demo.map.simplemap.SimpleMapActivity
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -52,7 +53,22 @@ sealed interface Destination {
         object PoiSearchAreaDestination : ChildActivityDestination(DemoActivity::class.java.name)
 
         @Serializable
+        object PoiDetailsDestination : ChildActivityDestination(DemoActivity::class.java.name)
+
+        @Serializable
+        object MapConfigurationDestination : ChildActivityDestination(DemoActivity::class.java.name)
+
+        @Serializable
+        object UserLocationDestination : ChildActivityDestination(DemoActivity::class.java.name)
+
+        @Serializable
         object ManualMapManagementDestination : ChildActivityDestination(DemoActivity::class.java.name)
+
+        @Serializable
+        object MarkersDestination : ChildActivityDestination(DemoActivity::class.java.name)
+
+        @Serializable
+        object SimpleMapDestination : ChildActivityDestination(SimpleMapActivity::class.java.name)
     }
 
     @Serializable

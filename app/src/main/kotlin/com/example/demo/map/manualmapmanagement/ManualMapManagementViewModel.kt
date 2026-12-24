@@ -219,6 +219,14 @@ class ManualMapManagementViewModel(
         }
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        if (::regionUpdater.isInitialized) {
+            regionUpdater.removeRegionInfoUpdateListener(regionStructureChangedListener)
+            regionUpdater.close()
+        }
+    }
+
     companion object {
         val OFFLINE_MAP_KEY = object : CreationExtras.Key<RegionStore> {}
         val ON_SET_IS_LOADING_KEY = object : CreationExtras.Key<(Boolean) -> Unit> {}

@@ -48,8 +48,27 @@ limitations under the License.
     <string name="demo_manual_map_management_subtitle">Download and remove maps manually.</string>
     <string name="demo_manual_map_management_success_download">Map successfully downloaded</string>
     <string name="demo_manual_map_management_title">Map management</string>
+    <string name="demo_map_configuration_gesture_exclusion_label">Block panning while zooming</string>
+    <string name="demo_map_configuration_hill_shading_label">Show hill shading</string>
+    <string name="demo_map_configuration_subtitle">Start the map with custom camera options and style, and toggle hill shading, traffic, and gesture exclusions</string>
+    <string name="demo_map_configuration_title">Map configuration</string>
+    <string name="demo_map_configuration_traffic_flow_label">Traffic flow</string>
+    <string name="demo_map_configuration_traffic_incident_cause_with_delay">%1$s (delay: %2$d min)</string>
+    <string name="demo_map_configuration_traffic_incident_fallback_cause">Traffic incident</string>
+    <string name="demo_map_configuration_traffic_incidents_label">Traffic incidents</string>
     <string name="demo_map_subtitle">Map features</string>
     <string name="demo_map_title">Map</string>
+    <string name="demo_markers_instructions">• Tap any blue marker to see its name, and tap the name to close it.\n• Long-press the red marker to see its name. It stays hidden while its name is open.</string>
+    <string name="demo_markers_parking_visibility">Show the green marker</string>
+    <string name="demo_markers_place_cafe">Cafe</string>
+    <string name="demo_markers_place_hotel">Hotel</string>
+    <string name="demo_markers_place_office">TomTom Amsterdam office</string>
+    <string name="demo_markers_place_parking">Parking</string>
+    <string name="demo_markers_place_restaurant">Restaurant</string>
+    <string name="demo_markers_subtitle">Show markers on the map, react to marker clicks, and anchor a label to a coordinate.</string>
+    <string name="demo_markers_title">Markers</string>
+    <string name="demo_simple_map_subtitle">Set a simple map</string>
+    <string name="demo_simple_map_title">Simple map</string>
     <string name="common_error_map_style_loading_failed">Failed to load map style. Please check your internet connection.</string>
     <string name="common_error_map_style_loading_internal">Failed to load map style. Please try again.</string>
     <string name="common_error_message">Error message</string>
@@ -152,10 +171,28 @@ limitations under the License.
     <string name="demo_search_poi_along_route_subtitle_bottom_panel">Search for restaurants, hotels, and more along your route</string>
     <string name="demo_search_poi_along_route_title">Search POIs along the route</string>
     <string name="demo_search_poi_along_route_title_bottom_panel">Add stops to your route</string>
+    <string name="demo_search_poi_details_ev_poi_id">EV POI ID</string>
+    <string name="demo_search_poi_details_explanation">Select a POI to fetch its full details.</string>
+    <string name="demo_search_poi_details_label_access_type">Access type</string>
+    <string name="demo_search_poi_details_label_address">Address</string>
+    <string name="demo_search_poi_details_label_charging_stations">Charging stations</string>
+    <string name="demo_search_poi_details_label_phone">Phone</string>
+    <string name="demo_search_poi_details_label_website">Website</string>
+    <string name="demo_search_poi_details_poi_id">POI ID</string>
+    <string name="demo_search_poi_details_seed_failed">Could not load POIs. Please check your internet connection.</string>
+    <string name="demo_search_poi_details_subtitle">Fetch a POI back from a stored identifier</string>
+    <string name="demo_search_poi_details_title">POI details</string>
     <string name="demo_search_poi_in_area_subtitle">Search for restaurants, hotels, and more in a given area around a selected point</string>
     <string name="demo_search_poi_in_area_title">Search POIs in a given area</string>
     <string name="demo_search_subtitle">Search features</string>
     <string name="demo_search_title">Search</string>
+    <string name="demo_user_location_check_button">Where am I?</string>
+    <string name="demo_user_location_in_view">in view</string>
+    <string name="demo_user_location_out_of_view">off screen</string>
+    <string name="demo_user_location_status">%1$.5f, %2$.5f (%3$s)</string>
+    <string name="demo_user_location_subtitle">Show the user location marker and read the current location from the map</string>
+    <string name="demo_user_location_title">User location</string>
+    <string name="demo_user_location_unknown">Location unknown</string>
 
     <string name="guidance_better_route_button_accept">Accept</string>
     <string name="guidance_better_route_button_dismiss">Dismiss</string>
@@ -242,6 +279,8 @@ limitations under the License.
     <string name="settings_label_telemetry_consent_off">Off</string>
     <string name="settings_label_telemetry_consent_location_only">Location only</string>
     <string name="settings_label_telemetry_consent_on">On</string>
+    <string name="settings_label_hazard_visualization">Show hazards</string>
+    <string name="settings_description_hazard_visualization">Shows upcoming road hazards as markers on the map during guidance and free driving.</string>
 
     <string name="settings_title">Settings</string>
 </resources>
